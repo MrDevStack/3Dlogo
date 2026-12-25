@@ -14,3 +14,12 @@ canvas {
 #logo {
     display: none;
 }
+#error {
+    display: none;
+    position: fixed;
+    inset: 0;
+    padding: 24px;
+    color: #fff;
+    font: 16px/1.5 sans-serif;
+    text-align: center;
+}

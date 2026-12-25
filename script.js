@@ -1,13 +1,23 @@
-import {
+// Loaded with import() because browsers block <script type="module"> files opened from disk.
+function showError(error) {
+  console.error(error);
+  const box = document.getElementById('error');
+  box.textContent = 'The animation could not start: ' + error.message +
+    '. Check your internet connection and that WebGL is enabled, then reload.';
+  box.style.display = 'block';
+}
+
+(async () => {
+const {
   Scene, WebGLRenderer, PerspectiveCamera, Color, Group, Box3, Vector3,
   Mesh, ExtrudeGeometry, MeshStandardMaterial,
   InstancedMesh, BoxGeometry, Object3D,
   AmbientLight, DirectionalLight,
   ShaderMaterial, SphereGeometry, BackSide,
-} from 'three';
-import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
-import { animate, createTimeline, createTimer, stagger, utils, cubicBezier, linear } from 'animejs';
-import { getInstances } from 'animejs/adapters/three';
+} = await import('three');
+const { SVGLoader } = await import('three/addons/loaders/SVGLoader.js');
+const { animate, createTimeline, createTimer, stagger, utils, cubicBezier, linear } = await import('animejs');
+const { getInstances } = await import('animejs/adapters/three');
 
 const LETTER_IDS = ['a', 'n', 'i-bar', 'm', 'e'];
 const JS_IDS = ['j', 's'];
@@ -663,3 +673,4 @@ const player = animate(tl, {
   loop: true,
   ease: 'linear',
 });
+})().catch(showError);

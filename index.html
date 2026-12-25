@@ -2,24 +2,20 @@
 <html lang="en">
 
 <head>
-  <script type="importmap">
-{
-  "imports": {
-    "animejs": "https://unpkg.com/animejs@4.5.0/dist/modules/index.js",
-    "animejs/": "https://esm.sh/animejs@^4.4.1/",
-    "animejs/adapters/three": "https://unpkg.com/animejs@4.5.0/dist/modules/adapters/three/index.js",
-    "three": "https://unpkg.com/three@0.184.0/build/three.module.js",
-    "three/": "https://esm.sh/three@^0.184.0/",
-    "three/addons/": "https://unpkg.com/three@0.184.0/examples/jsm/"
-  }
-}
-</script>
-
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anime.js 3D logo animation | @coding.stella</title>
-  <link rel="stylesheet" href="https://codepen.io/juliangarnier/pen/ByaMBKr/31455c4a32d8ef013c00f904985e6268">
-  <link rel="stylesheet" href="/style.css">
-
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "animejs": "https://unpkg.com/animejs@4.5.0/dist/modules/index.js",
+      "animejs/adapters/three": "https://unpkg.com/animejs@4.5.0/dist/modules/adapters/three/index.js",
+      "three": "https://unpkg.com/three@0.184.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.184.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 
 <body>
@@ -50,6 +46,8 @@
   </svg>
 
 
-  <script type="module" src="/script.js"></script>
+  <div id="error"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
